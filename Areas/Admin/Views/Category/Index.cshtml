@@ -1,0 +1,40 @@
+﻿@using AdminPanelApp.Models
+@model List<Category>
+<!-- DataTales Example -->
+<div class="card shadow mb-4">
+    <div class="card-header py-3">
+        <h6 class="m-0 font-weight-bold text-primary">DataTables Example</h6>
+    </div>
+    <div class="card-body">
+        <div class=" mb-3">
+            <a href="/Admin/Category/Create" class="btn btn-success">Add</a>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                <thead>
+                    <tr>
+                        <th>ImageUrl</th>
+                        <th>Name</th>
+                        <th>Settings</th>
+                            </tr>
+                        </thead>
+                                   
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        <img src="~/admin/images/@item.ImageUrl" width="70" />
+                                    </td>
+                                    <td>@item.Name</td>
+                                    <a class="btn btn-warning">Restore</a>
+                                    <a class="btn btn-danger">Delete</a>
+                                    
+                                </tr>
+                            }
+                        </tbody> 
+                    </table>
+                </div>
+            </div>
+        </div>
+        <!-- /.container-fluid -->
